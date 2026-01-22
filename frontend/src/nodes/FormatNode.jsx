@@ -1,0 +1,15 @@
+import { BaseNode } from "./BaseNode";
+
+export const FormatNode = ({ id }) => {
+    return (
+        <BaseNode
+            title="Format"
+            inputs={[{ id: `${id}-text` }]}
+            outputs={[{ id: `${id}-formatted` }]}
+        >
+            <div className="text-xs text-slate-300">
+                Formats text (trim, lowercase, etc.).
+            </div>
+        </BaseNode>
+    );
+};
