@@ -1,4 +1,4 @@
-import { BaseNode } from "./BaseNode";
+import { BaseNode } from "../components/BaseNode";
 
 export const FormatNode = ({ id }) => {
     return (
