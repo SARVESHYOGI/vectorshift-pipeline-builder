@@ -3,6 +3,7 @@ import { BaseNode } from "../components/BaseNode";
 export const DelayNode = ({ id }) => {
     return (
         <BaseNode
+            id={id}
             title="Delay"
             inputs={[{ id: `${id}-input` }]}
             outputs={[{ id: `${id}-output` }]}

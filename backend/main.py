@@ -2,7 +2,9 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import List, Dict
 from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -10,6 +12,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 class Node(BaseModel):
     id: str
 
@@ -26,7 +29,6 @@ def parse_pipeline(p: Pipeline):
     num_nodes = len(p.nodes)
     num_edges = len(p.edges)
 
-    # Build adjacency list
     graph: Dict[str, List[str]] = {n.id: [] for n in p.nodes}
     for e in p.edges:
         if e.source in graph:

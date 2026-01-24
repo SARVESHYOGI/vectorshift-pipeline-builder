@@ -16,6 +16,7 @@ import { MergeNode } from './nodes/MergeNode';
 import { SplitNode } from './nodes/SplitNode';
 import { FormatNode } from './nodes/FormatNode';
 import { DelayNode } from './nodes/DelayNode';
+import { LoggerNode } from './nodes/LoggerNode';
 
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
@@ -29,7 +30,8 @@ const nodeTypes = {
   merge: MergeNode,
   split: SplitNode,
   format: FormatNode,
-  delay: DelayNode
+  delay: DelayNode,
+  logger: LoggerNode,
 };
 
 const selector = (state) => ({
@@ -99,7 +101,7 @@ export const PipelineUI = () => {
 
   return (
     <>
-      <div ref={reactFlowWrapper} style={{ width: '100wv', height: '70vh' }}>
+      <div ref={reactFlowWrapper} className="flex-1">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -112,13 +114,14 @@ export const PipelineUI = () => {
           nodeTypes={nodeTypes}
           proOptions={proOptions}
           snapGrid={[gridSize, gridSize]}
-          connectionLineType='smoothstep'
+          connectionLineType="smoothstep"
         >
-          <Background color="#aaa" gap={gridSize} />
+          <Background color="#000" gap={gridSize} />
           <Controls />
           <MiniMap />
         </ReactFlow>
       </div>
+
     </>
   )
 }

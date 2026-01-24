@@ -3,6 +3,7 @@ import { BaseNode } from "../components/BaseNode";
 export const FormatNode = ({ id }) => {
     return (
         <BaseNode
+            id={id}
             title="Format"
             inputs={[{ id: `${id}-text` }]}
             outputs={[{ id: `${id}-formatted` }]}

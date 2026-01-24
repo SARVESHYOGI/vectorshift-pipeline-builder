@@ -22,6 +22,7 @@ export const TextNode = ({ id, data }) => {
 
   return (
     <BaseNode
+      id={id}
       title="Text"
       inputs={inputHandles}
       outputs={[{ id: `${id}-output` }]}

@@ -11,7 +11,7 @@ export const InputNode = ({ id, data }) => {
   const [inputType, setInputType] = useState(data?.inputType || "Text");
 
   return (
-    <BaseNode title="Input" outputs={[{ id: `${id}-value` }]}>
+    <BaseNode id={id} title="Input" outputs={[{ id: `${id}-value` }]}>
       <label className="block">
         <span className="text-[11px] text-slate-400">Name</span>
         <input

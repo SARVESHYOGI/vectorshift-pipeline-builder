@@ -6,6 +6,7 @@ import { BaseNode } from "../components/BaseNode";
 export const LLMNode = ({ id }) => {
   return (
     <BaseNode
+      id={id}
       title="LLM"
       inputs={[
         { id: `${id}-system` },

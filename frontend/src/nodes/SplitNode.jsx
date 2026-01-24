@@ -3,6 +3,7 @@ import { BaseNode } from "../components/BaseNode";
 export const SplitNode = ({ id }) => {
     return (
         <BaseNode
+            id={id}
             title="Split"
             inputs={[{ id: `${id}-input` }]}
             outputs={[
