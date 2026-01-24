@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BaseNode } from "../components/BaseNode";
+import { useStore } from "../store";
 
 export const TextNode = ({ id, data }) => {
   const [currText, setCurrText] = useState(data?.text || "{{input}}");
   const textareaRef = useRef(null);
-
+  const updateNodeField = useStore((s) => s.updateNodeField);
   useEffect(() => {
     if (!textareaRef.current) return;
     textareaRef.current.style.height = "auto";
@@ -35,7 +36,10 @@ export const TextNode = ({ id, data }) => {
           value={currText}
           rows={1}
           placeholder="Enter text with {{variables}}..."
-          onChange={(e) => setCurrText(e.target.value)}
+          onChange={(e) => {
+            setCurrText(e.target.value);
+            updateNodeField(id, "text", e.target.value);
+          }}
         />
       </label>
 

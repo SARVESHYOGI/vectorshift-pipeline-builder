@@ -15,10 +15,15 @@ app.add_middleware(
 
 class Node(BaseModel):
     id: str
+    class Config:
+        extra = "ignore"
 
 class Edge(BaseModel):
     source: str
     target: str
+
+    class Config:
+        extra = "ignore"
 
 class Pipeline(BaseModel):
     nodes: List[Node]
@@ -31,7 +36,7 @@ def parse_pipeline(p: Pipeline):
 
     graph: Dict[str, List[str]] = {n.id: [] for n in p.nodes}
     for e in p.edges:
-        if e.source in graph:
+        if e.source in graph and e.target in graph:
             graph[e.source].append(e.target)
 
     visited = set()

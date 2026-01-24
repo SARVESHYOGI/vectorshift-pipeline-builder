@@ -7,31 +7,20 @@ export const BaseNode = ({
     outputs = [],
     children,
     className = "",
-    id, // 👈 pass node id
+    id,
 }) => {
-    const { setNodes, setEdges } = useReactFlow();
-    const deleteNodeFromStore = useStore((s) => s.deleteNode); // optional
-
+    const deleteNodeFromStore = useStore((s) => s.deleteNode);
     const handleDelete = () => {
-        // Remove node + connected edges
-        setNodes((nds) => nds.filter((n) => n.id !== id));
-        setEdges((eds) => eds.filter((e) => e.source !== id && e.target !== id));
-
-        // If you also keep nodes in Zustand explicitly
-        if (deleteNodeFromStore) {
-            deleteNodeFromStore(id);
-        }
+        deleteNodeFromStore(id);
     };
 
     return (
         <div
             className={`relative w-[200px] rounded-xl border border-slate-700 bg-slate-900 text-slate-100 shadow-lg ${className}`}
         >
-            {/* Header */}
             <div className="flex items-center justify-between rounded-t-xl border-b border-slate-700 bg-slate-800 px-3 py-2 text-sm font-semibold text-sky-300">
                 <span>{title}</span>
 
-                {/* ❌ Delete button */}
                 <button
                     onClick={handleDelete}
                     className="text-slate-400 hover:text-red-400 transition"
@@ -41,10 +30,8 @@ export const BaseNode = ({
                 </button>
             </div>
 
-            {/* Body */}
             <div className="px-3 py-2 text-xs space-y-2">{children}</div>
 
-            {/* Input Handles */}
             {inputs.map((h, i) => (
                 <Handle
                     key={h.id}
@@ -56,7 +43,6 @@ export const BaseNode = ({
                 />
             ))}
 
-            {/* Output Handles */}
             {outputs.map((h, i) => (
                 <Handle
                     key={h.id}
